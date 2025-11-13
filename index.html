@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BizBuddy AI — Teman Bisnis Digital UMKM</title>
+  <meta name="description" content="Asisten digital berbasis AI untuk pencatatan transaksi, laporan otomatis, promosi, dan analisis bisnis cerdas bagi UMKM." />
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900 */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --brand:#22c55e;       /* green-500 */
+      --brand-2:#86efac;     /* green-300 */
+      --card:#0b1222;
+      --ring:rgba(34,197,94,.45);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(135deg,#0b1020,#0c162b 35%,#0a1a2e 70%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;line-height:1.6}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1140px;margin:auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:10px;background:
+      radial-gradient(circle at 30% 30%, var(--brand-2) 0 35%, transparent 36%),
+      conic-gradient(from 210deg,var(--brand) 0 140deg, transparent 141deg 360deg);
+      box-shadow:0 0 0 6px rgba(134,239,172,.08), inset 0 0 20px rgba(134,239,172,.25)}
+    .brand h1{font-size:18px;margin:0}
+    .cta-btn, .ghost-btn{
+      display:inline-flex;gap:8px;align-items:center;justify-content:center;
+      padding:14px 18px;border-radius:12px;font-weight:600;border:1px solid transparent;
+      box-shadow:var(--shadow);transition:.2s ease;
+    }
+    .cta-btn{background:linear-gradient(90deg,var(--brand),#34d399);color:#062312}
+    .cta-btn:hover{transform:translateY(-1px);box-shadow:0 14px 38px var(--ring)}
+    .ghost-btn{background:transparent;border-color:#1f2937;color:#d1d5db}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:40px 0}
+    .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#052014;color:var(--brand-2);padding:6px 10px;border:1px solid #134e4a;border-radius:999px}
+    h2{line-height:1.2;margin:12px 0 8px}
+    .hero h2{font-size:42px}
+    .muted{color:var(--muted)}
+    .glass{
+      background:radial-gradient(1200px 600px at 0% -10%, rgba(34,197,94,.08), transparent 50%),
+                 linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .panel{padding:20px}
+    .hero-card{padding:20px}
+    .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .stat .k{background:var(--card);border:1px solid rgba(148,163,184,.12);border-radius:12px;padding:14px;text-align:center}
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .card{padding:20px;background:var(--card);border:1px solid rgba(148,163,184,.12);border-radius:14px}
+    .card h3{margin:0 0 6px}
+    .list{margin:0;padding-left:18px}
+    .badge{display:inline-block;padding:4px 8px;background:#172554;border:1px solid #1d4ed8;color:#c7d2fe;border-radius:999px;font-size:12px}
+    .pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .price{padding:22px;border-radius:16px;background:linear-gradient(160deg,#0b1222 0%,#0e1a2d 100%);border:1px solid rgba(148,163,184,.15)}
+    .price h3{margin:0 0 12px}
+    .price .num{font-size:34px;font-weight:800;margin:4px 0}
+    .faq details{background:var(--card);border:1px solid rgba(148,163,184,.12);padding:14px;border-radius:12px}
+    .faq summary{cursor:pointer;font-weight:600}
+    .footer{border-top:1px solid rgba(148,163,184,.15);margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px}
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2,.pricing{grid-template-columns:1fr}
+      .hero h2{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- NAV -->
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>BizBuddy AI</h1>
+      </div>
+      <div>
+        <a class="ghost-btn" href="#fitur">Fitur</a>
+        <a class="ghost-btn" href="#cara-kerja">Cara Kerja</a>
+        <a class="cta-btn" href="#mulai">Coba Gratis</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="tag">Teman Bisnis Digital UMKM</span>
+        <h2>Catat transaksi, buat laporan, dan promosi—cukup lewat chat.</h2>
+        <p class="muted">BizBuddy AI membantu UMKM mengelola keuangan dan pemasaran secara otomatis: pencatatan harian, laporan laba-rugi & arus kas, pengingat pajak, serta ide konten promosi berbasis data penjualan.</p>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <a class="cta-btn" href="#mulai">Mulai Sekarang</a>
+          <a class="ghost-btn" href="#pricing">Lihat Harga</a>
+        </div>
+        <div class="stat">
+          <div class="k"><div style="font-weight:800;font-size:22px">50%+</div><div class="muted" style="font-size:13px">Hemat waktu pencatatan</div></div>
+          <div class="k"><div style="font-weight:800;font-size:22px">80%</div><div class="muted" style="font-size:13px">Target kepuasan pengguna</div></div>
+          <div class="k"><div style="font-weight:800;font-size:22px">10–15%</div><div class="muted" style="font-size:13px">Potensi kenaikan penjualan</div></div>
+        </div>
+      </div>
+      <div class="glass hero-card">
+        <h3 style="margin:0 0 8px">Demo Cepat</h3>
+        <p class="muted" style="margin-top:0">Simulasi percakapan dengan BizBuddy.</p>
+        <div class="panel" style="background:#0b1222;border-radius:12px;border:1px solid rgba(148,163,184,.15)">
+          <div style="margin-bottom:10px"><span class="badge">Anda</span><br/>“Catat penjualan kopi susu 3 cup @20.000. Cash.”</div>
+          <div style="margin-bottom:10px"><span class="badge">BizBuddy</span><br/>“Tersimpan ✅ Pendapatan Rp60.000 • Kas. Mau lihat ringkasan hari ini?”</div>
+          <div style="margin-bottom:10px"><span class="badge">Anda</span><br/>“Laporan minggu ini ya.”</div>
+          <div><span class="badge">BizBuddy</span><br/>“Laba minggu ini Rp1.240.000. Pajak PPN jatuh tempo 24 Mei. Perlu caption promosi menu baru?”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FITUR -->
+    <section id="fitur" class="grid grid-3">
+      <div class="card">
+        <h3>Pencatatan Otomatis</h3>
+        <p class="muted">Input transaksi via chat. Sistem mengklasifikasikan penjualan, pengeluaran, dan pajak secara otomatis.</p>
+      </div>
+      <div class="card">
+        <h3>Laporan Keuangan</h3>
+        <p class="muted">Laporan laba-rugi & arus kas mingguan/bulanan tersedia instan kapan pun dibutuhkan.</p>
+      </div>
+      <div class="card">
+        <h3>Pengingat Pajak & Tagihan</h3>
+        <p class="muted">Notifikasi tenggat pajak dan kewajiban rutin agar bisnis selalu tertib.</p>
+      </div>
+      <div class="card">
+        <h3>Asisten Promosi</h3>
+        <p class="muted">Riset ide konten & caption otomatis berdasarkan performa produk dan waktu jual terbaik.</p>
+      </div>
+      <div class="card">
+        <h3>Analisis Bisnis Cerdas</h3>
+        <p class="muted">Insight produk terlaris, pola penjualan, dan saran penghematan biaya berbasis data historis.</p>
+      </div>
+      <div class="card">
+        <h3>Teknologi Inti</h3>
+        <p class="muted">NLP untuk mengerti bahasa, Machine Learning untuk adaptasi kebiasaan, dan AI text generator untuk laporan & promosi.</p>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="cara-kerja" style="margin-top:34px" class="grid grid-2">
+      <div class="card">
+        <h3>Bagaimana Cara Kerjanya?</h3>
+        <ol class="list">
+          <li>Kirim transaksi ke BizBuddy lewat chat.</li>
+          <li>AI menyimpan & mengklasifikasikan otomatis.</li>
+          <li>Minta laporan kapan pun—langsung jadi.</li>
+          <li>Tanya performa (“Laba minggu ini?”) & dapat jawaban instan.</li>
+          <li>Generate caption promosi sesuai data penjualan.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Untuk Siapa?</h3>
+        <ul class="list">
+          <li>Pelaku UMKM skala kecil–menengah</li>
+          <li>Freelancer & usaha rumahan</li>
+          <li>Pelajar/mahasiswa yang berbisnis</li>
+          <li>Warung, toko online, laundry, kafe kecil</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MANFAAT -->
+    <section style="margin-top:34px" class="grid grid-3">
+      <div class="card">
+        <h3>Praktis & Murah</h3>
+        <p class="muted">Cukup pakai HP dan chat. Ramah UMKM dan hemat waktu operasional.</p>
+      </div>
+      <div class="card">
+        <h3>Fokus Bertumbuh</h3>
+        <p class="muted">Proses keuangan & promosi otomatis, pemilik usaha dapat fokus ke pelanggan & produk.</p>
+      </div>
+      <div class="card">
+        <h3>Naik Kelas Digital</h3>
+        <p class="muted">Dorong literasi keuangan dan adopsi teknologi untuk daya saing jangka panjang.</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" style="margin-top:34px">
+      <h3 style="margin:0 0 12px">Harga</h3>
+      <p class="muted" style="margin-top:0">Model freemium: coba gratis untuk pencatatan dasar; upgrade untuk laporan & promosi otomatis.</p>
+      <div class="pricing">
+        <div class="price">
+          <h3>Gratis</h3>
+          <div class="num">Rp0</div>
+          <ul class="list">
+            <li>Pencatatan transaksi dasar</li>
+            <li>Ringkasan harian sederhana</li>
+            <li>Batas riwayat 30 hari</li>
+          </ul>
+          <div style="margin-top:10px"><a class="ghost-btn" href="#mulai">Coba Gratis</a></div>
+        </div>
+        <div class="price" style="outline:2px solid var(--brand);box-shadow:0 0 0 8px rgba(34,197,94,.06)">
+          <h3>Pro</h3>
+          <div class="num">Rp50.000<span style="font-size:14px;font-weight:600">/bulan</span></div>
+          <ul class="list">
+            <li>Laporan Laba-Rugi & Arus Kas</li>
+            <li>Asisten Promosi & Caption AI</li>
+            <li>Pengingat pajak & tagihan</li>
+            <li>Analisis produk & rekomendasi</li>
+            <li>Support prioritas</li>
+          </ul>
+          <div style="margin-top:10px"><a class="cta-btn" href="#mulai">Upgrade ke Pro</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPLEMENTASI -->
+    <section style="margin-top:34px" class="grid grid-3">
+      <div class="card">
+        <h3>Pengembangan Produk</h3>
+        <p class="muted">Riset kebutuhan UMKM → desain & prototipe → beta test terbatas → perbaikan & optimasi.</p>
+      </div>
+      <div class="card">
+        <h3>Pemasaran & Peluncuran</h3>
+        <p class="muted">Kampanye digital, kolaborasi dengan koperasi/pemda, serta materi edukasi pengguna.</p>
+      </div>
+      <div class="card">
+        <h3>Evaluasi & Skala</h3>
+        <p class="muted">Pantau penggunaan, tambah fitur, dan ukur dampak pada efisiensi & pertumbuhan bisnis.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" style="margin-top:34px;display:grid;gap:12px">
+      <h3 style="margin:0">Pertanyaan Umum</h3>
+      <details>
+        <summary>Apakah perlu install aplikasi?</summary>
+        <p class="muted">Bisa dimulai via web/WhatsApp (mode chat). Aplikasi mandiri tersedia pada tahap lanjut.</p>
+      </details>
+      <details>
+        <summary>Apakah data saya aman?</summary>
+        <p class="muted">Data dienkripsi dan hanya dipakai untuk menghasilkan laporan & rekomendasi bisnis Anda.</p>
+      </details>
+      <details>
+        <summary>Bisakah ekspor laporan?</summary>
+        <p class="muted">Ya, laporan dapat diekspor ke PDF/CSV pada paket Pro.</p>
+      </details>
+    </section>
+
+    <!-- CTA -->
+    <section id="mulai" class="glass panel" style="margin-top:36px;text-align:center">
+      <h3 style="margin:6px 0 8px">Siap coba BizBuddy AI?</h3>
+      <p class="muted" style="margin-top:0">Ubah pencatatan manual jadi otomatis—cukup lewat chat.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="cta-btn" href="https://wa.me/6280000000000?text=Halo%20BizBuddy%2C%20saya%20mau%20demo">Chat untuk Demo</a>
+        <a class="ghost-btn" href="mailto:hello@bizbuddy.example">Hubungi Tim</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>© 2025 BizBuddy AI. Dibangun oleh Kelompok 4 (Class A2) untuk tugas CTA.</div>
+      <div style="margin-top:6px">Sumber konten: Laporan “Startup AI – BizBuddy AI”. :contentReference[oaicite:1]{index=1}</div>
+    </footer>
+  </div>
+</body>
+</html>
